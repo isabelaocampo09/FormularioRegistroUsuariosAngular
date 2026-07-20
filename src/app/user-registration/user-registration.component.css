@@ -1,0 +1,251 @@
+:host {
+  --ink: #1b2430;
+  --paper: #f6f4ee;
+  --card: #ffffff;
+  --line: #dcd6c8;
+  --brand: #2f5d50;
+  --brand-dark: #1e3d34;
+  --accent: #c8823a;
+  --danger: #b3432b;
+  --success: #2f6f4e;
+  display: block;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.registration-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  background: var(--paper);
+}
+
+.registration-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 40px 36px;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.card-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+  color: var(--brand-dark);
+}
+
+.card-header p {
+  margin: 0 0 28px;
+  color: #6b6558;
+  font-size: 0.95rem;
+}
+
+.field {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4a463c;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'] {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fffdf9;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.15);
+}
+
+input.is-invalid {
+  border-color: var(--danger);
+}
+
+input.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(179, 67, 43, 0.15);
+}
+
+input.is-valid {
+  border-color: var(--success);
+}
+
+.error-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.error-list small {
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.password-input {
+  display: flex;
+  gap: 8px;
+}
+
+.password-input input {
+  flex: 1;
+}
+
+.toggle-visibility {
+  border: 1px solid var(--line);
+  background: #fffdf9;
+  border-radius: 3px;
+  padding: 0 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toggle-visibility:hover {
+  border-color: var(--brand);
+}
+
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.strength-bar {
+  height: 6px;
+  width: 90px;
+  border-radius: 3px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.strength-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.strength-bar[data-level='debil']::after {
+  width: 33%;
+  background: var(--danger);
+}
+
+.strength-bar[data-level='media']::after {
+  width: 66%;
+  background: var(--accent);
+}
+
+.strength-bar[data-level='fuerte']::after {
+  width: 100%;
+  background: var(--success);
+}
+
+.password-strength small {
+  font-size: 0.78rem;
+  color: #6b6558;
+}
+
+.field-checkbox {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 3px;
+  background: var(--brand);
+  color: #fffdf9;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--brand-dark);
+}
+
+.submit-btn:disabled {
+  background: #cfc9ba;
+  color: #8a8577;
+  cursor: not-allowed;
+}
+
+.summary h1 {
+  color: var(--success);
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.summary p {
+  color: #6b6558;
+  margin: 0 0 20px;
+}
+
+.summary dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: 10px;
+  column-gap: 16px;
+  margin: 0 0 28px;
+  padding: 18px;
+  background: var(--paper);
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.summary dt {
+  font-weight: 600;
+  color: #4a463c;
+  font-size: 0.85rem;
+}
+
+.summary dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
